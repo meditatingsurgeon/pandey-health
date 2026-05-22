@@ -1,0 +1,14 @@
+# OS and editor
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/
+
+# Build tooling, if introduced later
+node_modules/
+*.log
+
+# The repository is the child theme directory only. WordPress core, plugins
+# and uploads are out of scope by construction.

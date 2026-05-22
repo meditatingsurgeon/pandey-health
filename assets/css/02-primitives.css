@@ -1,0 +1,208 @@
+/**
+ * pandey-health  |  Layer 2: theme primitives
+ *
+ * Opt-in, class-based primitives built on the Layer 1 tokens. Classes are
+ * additive and .ph- prefixed, so they compose with Blocksy rather than
+ * fighting the parent theme's cascade. See the pandey.healthcare Design Kit,
+ * sections 3 to 5.
+ *
+ * Pending build-phase refinement: clamp() fluid headline scaling (the kit,
+ * section 4, specifies it; the clamp() minimums are a build-phase decision),
+ * and the exact hover / focus / active values on interactive elements.
+ * Per-page and per-section composition lives in Layer 3 (03-layouts.css).
+ */
+
+/* ---- Page surface ---- */
+
+body {
+	font-family: var(--ph-font-body);
+	font-size: var(--ph-size-body);
+	line-height: var(--ph-lh-body);
+	color: var(--ph-ink);
+	background-color: var(--ph-paper);
+}
+
+/* ---- Type scale: desktop reference sizes, kit section 4 ---- */
+
+.ph-eyebrow {
+	font-family: var(--ph-font-body);
+	font-weight: 500;
+	font-size: var(--ph-size-eyebrow);
+	line-height: var(--ph-lh-eyebrow);
+	letter-spacing: var(--ph-track-eyebrow);
+	text-transform: uppercase;
+	color: var(--ph-ink-soft);
+}
+
+.ph-display {
+	font-family: var(--ph-font-headline);
+	font-weight: 700;
+	font-size: var(--ph-size-display);
+	line-height: var(--ph-lh-display);
+	letter-spacing: var(--ph-track-display);
+	color: var(--ph-indigo);
+}
+
+.ph-h1 {
+	font-family: var(--ph-font-headline);
+	font-weight: 700;
+	font-size: var(--ph-size-h1);
+	line-height: var(--ph-lh-h1);
+	letter-spacing: var(--ph-track-h1);
+	color: var(--ph-indigo);
+}
+
+.ph-h2 {
+	font-family: var(--ph-font-headline);
+	font-weight: 700;
+	font-size: var(--ph-size-h2);
+	line-height: var(--ph-lh-h2);
+	letter-spacing: var(--ph-track-h2);
+	color: var(--ph-indigo);
+}
+
+.ph-h3 {
+	font-family: var(--ph-font-headline);
+	font-weight: 500;
+	font-size: var(--ph-size-h3);
+	line-height: var(--ph-lh-h3);
+	letter-spacing: var(--ph-track-h3);
+	color: var(--ph-indigo);
+}
+
+.ph-lead {
+	font-family: var(--ph-font-body);
+	font-weight: 400;
+	font-size: var(--ph-size-lead);
+	line-height: var(--ph-lh-lead);
+	color: var(--ph-ink);
+}
+
+.ph-body {
+	font-family: var(--ph-font-body);
+	font-weight: 400;
+	font-size: var(--ph-size-body);
+	line-height: var(--ph-lh-body);
+	color: var(--ph-ink);
+}
+
+.ph-small {
+	font-family: var(--ph-font-body);
+	font-weight: 400;
+	font-size: var(--ph-size-small);
+	line-height: var(--ph-lh-small);
+	color: var(--ph-ink-soft);
+}
+
+/* Body copy is held to the reading measure, never the full container width. */
+.ph-measure {
+	max-width: var(--ph-measure);
+}
+
+/* ---- Surfaces ---- */
+
+/* A deep-indigo passage: hero, footer, or one mid-page emphasis moment.
+ * Light is the default; deep is punctuation (kit section 3).
+ */
+.ph-deep {
+	background: var(--ph-grad-deep-linear);
+	color: var(--ph-on-indigo);
+}
+
+.ph-deep .ph-display,
+.ph-deep .ph-h1,
+.ph-deep .ph-h2,
+.ph-deep .ph-h3 {
+	color: var(--ph-on-indigo);
+}
+
+/* A pale indigo-tinted band for gentle separation between two light sections. */
+.ph-band-mist {
+	background-color: var(--ph-mist);
+}
+
+/* A card floats off the paper: white surface, a single hairline, generous
+ * radius, no heavy drop-shadow. The lift is the tonal step plus the hairline.
+ */
+.ph-card {
+	background-color: var(--ph-surface);
+	border: 1px solid var(--ph-line);
+	border-radius: var(--ph-radius-lg);
+	padding: var(--ph-space-lg);
+}
+
+/* On a deep passage a card becomes a soft translucent-white panel with a
+ * faint white hairline.
+ */
+.ph-deep .ph-card {
+	background-color: rgba(255, 255, 255, 0.06);
+	border-color: var(--ph-on-indigo-line);
+}
+
+/* ---- Buttons ----
+ * Moderately rounded (radius-md), never full pills. The primary button
+ * inverts by surface: indigo fill on light, ivory fill on deep.
+ */
+.ph-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--ph-space-2xs);
+	font-family: var(--ph-font-body);
+	font-weight: 500;
+	font-size: var(--ph-size-body);
+	line-height: 1;
+	padding: var(--ph-space-sm) var(--ph-space-lg);
+	border: 1px solid transparent;
+	border-radius: var(--ph-radius-md);
+	text-decoration: none;
+	cursor: pointer;
+	transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+/* Primary on a light surface: indigo fill, white text. */
+.ph-btn--primary {
+	background-color: var(--ph-indigo);
+	color: var(--ph-surface);
+}
+
+/* Secondary on a light surface: a quiet outline. */
+.ph-btn--secondary {
+	background-color: transparent;
+	color: var(--ph-indigo);
+	border-color: var(--ph-line-strong);
+}
+
+/* On a deep passage the primary button inverts: ivory fill, indigo text. */
+.ph-deep .ph-btn--primary {
+	background-color: var(--ph-paper);
+	color: var(--ph-indigo);
+}
+
+/* The flame button is held in reserve for the one hottest call to action on
+ * the whole site. It is not a default.
+ */
+.ph-btn--flame {
+	background-image: var(--ph-grad-flame);
+	color: var(--ph-surface);
+}
+
+/* ---- Signature device: the Ascent spectrum line ----
+ * A fine rule only, never a large fill. Orient the stop order to the rule.
+ */
+.ph-ascent-rule {
+	height: 3px;
+	border: 0;
+	border-radius: 2px;
+	background-image: var(--ph-grad-ascent);
+}
+
+/* ---- Photography ----
+ * Photographs sit at the extra-large radius (kit section 7).
+ */
+.ph-photo {
+	display: block;
+	max-width: 100%;
+	height: auto;
+	border-radius: var(--ph-radius-xl);
+}

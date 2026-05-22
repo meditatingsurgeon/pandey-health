@@ -1,0 +1,17 @@
+/**
+ * Theme Name: Pandey Health
+ * Theme URI: https://pandey.healthcare
+ * Description: Bespoke Blocksy child theme for pandey.healthcare, the practice of Vikas Pandey, consultant surgeon and meditation teacher, Harley Street, London. Implements the locked pandey.healthcare Design Kit and its --ph- token system. Brand thesis: 21st Century Meditation.
+ * Author: meditatingsurgeon
+ * Template: blocksy
+ * Version: 0.1.0
+ * Requires at least: 6.5
+ * Requires PHP: 8.1
+ * Text Domain: pandey-health
+ */
+
+/*
+ * This file carries the WordPress theme header only. All theme styles are
+ * delivered through the three-layer system in assets/css/, enqueued in
+ * cascade order from functions.php. Do not add rules to this file.
+ */
